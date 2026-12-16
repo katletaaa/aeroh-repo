@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АэрОН — Дашборд</title>
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="images/logo.png" alt="АэрОН" class="logo__img">
+      <span class="logo__text">АэрОН</span>
+    </a>
+    <button class="burger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav">
+      <a href="index.html" class="nav__link nav__link--active">Дашборд</a>
+      <a href="requirements.html" class="nav__link">Требования</a>
+      <a href="nonconformities.html" class="nav__link">Несоответствия</a>
+      <a href="compliance.html" class="nav__link">Расчёт</a>
+      <a href="reports.html" class="nav__link">Отчёты</a>
+      <a href="employees.html" class="nav__link">Сотрудники</a>
+    </nav>
+    <div class="header__icons">
+      <button class="icon-btn" aria-label="Уведомления">
+        <img src="images/bell.png" alt="Уведомления" class="icon-btn__img">
+      </button>
+      <a href="login.html" class="btn btn--ghost btn--small">Выйти</a>
+    </div>
+  </header>
+
+  <main class="main">
+    <h1 class="page-title">Дашборд</h1>
+    <p class="page-subtitle">Обзор соответствия требованиям</p>
+
+    <section class="grid-top">
+      <div class="card card--gauge">
+        <h2 class="card__title">Процент соответствия</h2>
+        <div class="gauge"><span class="gauge__value">87%</span></div>
+        <p class="card__hint">по предприятию</p>
+      </div>
+      <div class="card">
+        <h2 class="card__title">Требования в работе</h2>
+        <p class="card__big">12 <span class="card__small">из 42</span></p>
+      </div>
+      <div class="card">
+        <h2 class="card__title">Последние несоответствия</h2>
+        <ul class="list">
+          <li>№12 · Проверка герметичности</li>
+          <li>№11 · Калибровка датчиков</li>
+          <li>№10 · Просрочен инструмент</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card card--full">
+      <h2 class="card__title">Просроченные дедлайны</h2>
+      <div class="alert">№8 · Просрочено на 3 дня</div>
+      <div class="alert">№5 · Просрочено на 1 день</div>
+    </section>
+
+    <section class="actions">
+      <button class="btn btn--primary" id="openFormBtn">Добавить несоответствие</button>
+      <a href="reports.html" class="btn btn--secondary">Отчёт</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 АэрОН · Версия 1.0</p>
+  </footer>
+
+  <div class="modal" id="modal">
+    <div class="modal__overlay" id="closeModalOverlay"></div>
+    <div class="modal__window">
+      <h2 class="modal__title">Новое несоответствие</h2>
+      <form class="form" id="ncForm">
+        <label class="form__label">Подразделение
+          <select class="form__input" required>
+            <option value="">Выберите…</option>
+            <option>Цех №1</option>
+            <option>Цех №2</option>
+            <option>Техническая база</option>
+          </select>
+        </label>
+        <label class="form__label">Категория
+          <select class="form__input" required>
+            <option value="">Выберите…</option>
+            <option>Техническое</option>
+            <option>Процедурное</option>
+          </select>
+        </label>
+        <label class="form__label">Критичность
+          <select class="form__input" required>
+            <option value="">Выберите…</option>
+            <option>Высокая</option>
+            <option>Средняя</option>
+            <option>Низкая</option>
+          </select>
+        </label>
+        <label class="form__label">Описание
+          <textarea class="form__input form__input--textarea" rows="3" placeholder="Опишите несоответствие…" required></textarea>
+        </label>
+        <div class="form__actions">
+          <button type="submit" class="btn btn--primary">Сохранить</button>
+          <button type="button" class="btn btn--ghost" id="closeModalBtn">Отмена</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

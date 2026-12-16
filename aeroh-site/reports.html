@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АэрОН — Отчёты</title>
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="images/logo.png" alt="АэрОН" class="logo__img">
+      <span class="logo__text">АэрОН</span>
+    </a>
+    <button class="burger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav">
+      <a href="index.html" class="nav__link">Дашборд</a>
+      <a href="requirements.html" class="nav__link">Требования</a>
+      <a href="nonconformities.html" class="nav__link">Несоответствия</a>
+      <a href="compliance.html" class="nav__link">Расчёт</a>
+      <a href="reports.html" class="nav__link nav__link--active">Отчёты</a>
+      <a href="employees.html" class="nav__link">Сотрудники</a>
+    </nav>
+    <div class="header__icons">
+      <button class="icon-btn" aria-label="Уведомления">
+        <img src="images/bell.png" alt="Уведомления" class="icon-btn__img">
+      </button>
+      <a href="login.html" class="btn btn--ghost btn--small">Выйти</a>
+    </div>
+  </header>
+
+  <main class="main">
+    <h1 class="page-title">Отчёты</h1>
+    <p class="page-subtitle">Формирование сводок по соответствию</p>
+
+    <form class="filter-form" id="reportForm">
+      <select class="form__input filter-form__item" name="type">
+        <option>Сводка по соответствию</option>
+        <option>Несоответствия за период</option>
+        <option>Просроченные устранения</option>
+      </select>
+      <input type="date" class="form__input filter-form__item" name="from">
+      <input type="date" class="form__input filter-form__item" name="to">
+      <button type="submit" class="btn btn--primary">Сформировать</button>
+    </form>
+
+    <div class="card">
+      <h2 class="card__title">Предпросмотр</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Показатель</th><th>Значение</th><th>Динамика</th></tr></thead>
+          <tbody>
+            <tr>
+              <td data-label="Показатель">Общий процент соответствия</td>
+              <td data-label="Значение">87%</td>
+              <td data-label="Динамика" class="text-success">+5%</td>
+            </tr>
+            <tr>
+              <td data-label="Показатель">Несоответствий за период</td>
+              <td data-label="Значение">14</td>
+              <td data-label="Динамика">—</td>
+            </tr>
+            <tr>
+              <td data-label="Показатель">Просроченных устранений</td>
+              <td data-label="Значение">2</td>
+              <td data-label="Динамика" class="text-danger">+1</td>
+            </tr>
+            <tr>
+              <td data-label="Показатель">Среднее время устранения</td>
+              <td data-label="Значение">3.2 дня</td>
+              <td data-label="Динамика" class="text-success">−0.4</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <section class="actions">
+      <button class="btn btn--primary" id="exportPdfBtn">Экспорт PDF</button>
+      <button class="btn btn--secondary" id="exportExcelBtn">Экспорт Excel</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 АэрОН · Версия 1.0</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

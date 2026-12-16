@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АэрОН — Требования</title>
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="images/logo.png" alt="АэрОН" class="logo__img">
+      <span class="logo__text">АэрОН</span>
+    </a>
+    <button class="burger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav">
+      <a href="index.html" class="nav__link">Дашборд</a>
+      <a href="requirements.html" class="nav__link nav__link--active">Требования</a>
+      <a href="nonconformities.html" class="nav__link">Несоответствия</a>
+      <a href="compliance.html" class="nav__link">Расчёт</a>
+      <a href="reports.html" class="nav__link">Отчёты</a>
+      <a href="employees.html" class="nav__link">Сотрудники</a>
+    </nav>
+    <div class="header__icons">
+      <button class="icon-btn" aria-label="Уведомления">
+        <img src="images/bell.png" alt="Уведомления" class="icon-btn__img">
+      </button>
+      <a href="login.html" class="btn btn--ghost btn--small">Выйти</a>
+    </div>
+  </header>
+
+  <main class="main">
+    <h1 class="page-title">Реестр требований</h1>
+    <p class="page-subtitle">Все требования предприятия с фильтрацией</p>
+
+    <form class="filter-form" id="filterForm">
+      <select class="form__input filter-form__item" name="category">
+        <option value="">Все категории</option>
+        <option>ФАП</option>
+        <option>ГОСТ</option>
+        <option>Внутренние</option>
+      </select>
+      <select class="form__input filter-form__item" name="status">
+        <option value="">Все статусы</option>
+        <option>Выполнено</option>
+        <option>В работе</option>
+        <option>Просрочено</option>
+      </select>
+      <button type="submit" class="btn btn--primary">Применить</button>
+      <button type="reset" class="btn btn--ghost">Сбросить</button>
+    </form>
+
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Категория</th>
+            <th>Критичность</th>
+            <th>Статус</th>
+            <th>%</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="ID">ТР-001</td>
+            <td data-label="Название">Проверка герметичности</td>
+            <td data-label="Категория"><span class="badge badge--info">ФАП</span></td>
+            <td data-label="Критичность" class="text-danger">Высокая</td>
+            <td data-label="Статус"><span class="badge badge--success">Выполнено</span></td>
+            <td data-label="%">100%</td>
+            <td data-label=""><button class="btn btn--ghost btn--small" data-action="view">Открыть</button></td>
+          </tr>
+          <tr>
+            <td data-label="ID">ТР-002</td>
+            <td data-label="Название">Калибровка датчиков</td>
+            <td data-label="Категория"><span class="badge badge--info">ГОСТ</span></td>
+            <td data-label="Критичность">Средняя</td>
+            <td data-label="Статус"><span class="badge badge--neutral">В работе</span></td>
+            <td data-label="%">60%</td>
+            <td data-label=""><button class="btn btn--ghost btn--small" data-action="view">Открыть</button></td>
+          </tr>
+          <tr>
+            <td data-label="ID">ТР-003</td>
+            <td data-label="Название">Просрочен инструмент</td>
+            <td data-label="Категория"><span class="badge badge--info">Внутренние</span></td>
+            <td data-label="Критичность" class="text-danger">Высокая</td>
+            <td data-label="Статус"><span class="badge badge--error">Просрочено</span></td>
+            <td data-label="%">30%</td>
+            <td data-label=""><button class="btn btn--ghost btn--small" data-action="view">Открыть</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="actions">
+      <button class="btn btn--primary" id="openReqFormBtn">Добавить требование</button>
+      <button class="btn btn--secondary" id="exportBtn">Экспорт</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 АэрОН · Версия 1.0</p>
+  </footer>
+
+  <div class="modal" id="reqModal">
+    <div class="modal__overlay" id="closeReqOverlay"></div>
+    <div class="modal__window">
+      <h2 class="modal__title">Новое требование</h2>
+      <form class="form" id="reqForm">
+        <label class="form__label">Название
+          <input type="text" class="form__input" name="title" placeholder="Например, Проверка герметичности" required>
+        </label>
+        <label class="form__label">Категория
+          <select class="form__input" name="category" required>
+            <option value="">Выберите…</option>
+            <option>ФАП</option>
+            <option>ГОСТ</option>
+            <option>Внутренние</option>
+          </select>
+        </label>
+        <label class="form__label">Критичность
+          <select class="form__input" name="criticality" required>
+            <option value="">Выберите…</option>
+            <option>Высокая</option>
+            <option>Средняя</option>
+            <option>Низкая</option>
+          </select>
+        </label>
+        <div class="form__actions">
+          <button type="submit" class="btn btn--primary">Создать</button>
+          <button type="button" class="btn btn--ghost" id="closeReqBtn">Отмена</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

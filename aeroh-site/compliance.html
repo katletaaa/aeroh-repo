@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АэрОН — Расчёт соответствия</title>
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="images/logo.png" alt="АэрОН" class="logo__img">
+      <span class="logo__text">АэрОН</span>
+    </a>
+    <button class="burger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav">
+      <a href="index.html" class="nav__link">Дашборд</a>
+      <a href="requirements.html" class="nav__link">Требования</a>
+      <a href="nonconformities.html" class="nav__link">Несоответствия</a>
+      <a href="compliance.html" class="nav__link nav__link--active">Расчёт</a>
+      <a href="reports.html" class="nav__link">Отчёты</a>
+      <a href="employees.html" class="nav__link">Сотрудники</a>
+    </nav>
+    <div class="header__icons">
+      <button class="icon-btn" aria-label="Уведомления">
+        <img src="images/bell.png" alt="Уведомления" class="icon-btn__img">
+      </button>
+      <a href="login.html" class="btn btn--ghost btn--small">Выйти</a>
+    </div>
+  </header>
+
+  <main class="main">
+    <h1 class="page-title">Расчёт соответствия</h1>
+    <p class="page-subtitle">Процент соответствия по объектам</p>
+
+    <form class="filter-form" id="calcForm">
+      <select class="form__input filter-form__item" name="object">
+        <option>Всё предприятие</option>
+        <option>Цех №1</option>
+        <option>Цех №2</option>
+        <option>Техническая база</option>
+      </select>
+      <button type="submit" class="btn btn--primary">Пересчитать</button>
+    </form>
+
+    <section class="grid-two">
+      <div class="card card--gauge">
+        <h2 class="card__title">Общий процент</h2>
+        <div class="gauge"><span class="gauge__value" id="gaugeValue">87%</span></div>
+        <p class="card__hint" id="gaugeHint">по предприятию</p>
+      </div>
+
+      <div class="card">
+        <h2 class="card__title">Разбивка по категориям</h2>
+        <div class="bar-row">
+          <span class="bar-label">ФАП</span>
+          <div class="bar"><div class="bar__fill" id="bar-fap" style="width: 95%"></div></div>
+          <span class="bar-value" id="val-fap">95%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">ГОСТ</span>
+          <div class="bar"><div class="bar__fill" id="bar-gost" style="width: 70%"></div></div>
+          <span class="bar-value" id="val-gost">70%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Внутренние</span>
+          <div class="bar"><div class="bar__fill" id="bar-int" style="width: 50%"></div></div>
+          <span class="bar-value" id="val-int">50%</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="actions">
+      <button class="btn btn--secondary" id="snapshotBtn">Сохранить снимок</button>
+      <a href="reports.html" class="btn btn--secondary">В отчёт</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 АэрОН · Версия 1.0</p>
+  </footer>
+
+  <div class="modal" id="snapshotModal">
+    <div class="modal__overlay" id="closeSnapshotOverlay"></div>
+    <div class="modal__window">
+      <h2 class="modal__title">Сохранить снимок расчёта</h2>
+      <form class="form" id="snapshotForm">
+        <p class="modal__subtitle" id="snapshotResult">Текущий результат: 87%</p>
+        <label class="form__label">Комментарий
+          <textarea class="form__input form__input--textarea" name="comment" rows="3" placeholder="Например, снимок на конец ноября"></textarea>
+        </label>
+        <div class="form__actions">
+          <button type="submit" class="btn btn--primary">Сохранить</button>
+          <button type="button" class="btn btn--ghost" id="closeSnapshotBtn">Отмена</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АэрОН — Сотрудники</title>
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="images/logo.png" alt="АэрОН" class="logo__img">
+      <span class="logo__text">АэрОН</span>
+    </a>
+    <button class="burger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav">
+      <a href="index.html" class="nav__link">Дашборд</a>
+      <a href="requirements.html" class="nav__link">Требования</a>
+      <a href="nonconformities.html" class="nav__link">Несоответствия</a>
+      <a href="compliance.html" class="nav__link">Расчёт</a>
+      <a href="reports.html" class="nav__link">Отчёты</a>
+      <a href="employees.html" class="nav__link nav__link--active">Сотрудники</a>
+    </nav>
+    <div class="header__icons">
+      <button class="icon-btn" aria-label="Уведомления">
+        <img src="images/bell.png" alt="Уведомления" class="icon-btn__img">
+      </button>
+      <a href="login.html" class="btn btn--ghost btn--small">Выйти</a>
+    </div>
+  </header>
+
+  <main class="main">
+    <h1 class="page-title">Сотрудники</h1>
+    <p class="page-subtitle">Управление учётными записями инженеров</p>
+
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr><th>ФИО</th><th>Логин</th><th>Роль</th><th>Статус</th><th>Дата</th><th></th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="ФИО">Иванов Алексей Сергеевич</td>
+            <td data-label="Логин">ivanov_as</td>
+            <td data-label="Роль"><span class="badge badge--info">Инженер</span></td>
+            <td data-label="Статус"><span class="badge badge--success">Активен</span></td>
+            <td data-label="Дата">12.01.2026</td>
+            <td data-label=""><button class="btn btn--ghost btn--small" data-block="1">Блок</button></td>
+          </tr>
+          <tr>
+            <td data-label="ФИО">Петрова Мария Викторовна</td>
+            <td data-label="Логин">petrova_mv</td>
+            <td data-label="Роль"><span class="badge badge--info">Инженер</span></td>
+            <td data-label="Статус"><span class="badge badge--success">Активен</span></td>
+            <td data-label="Дата">15.02.2026</td>
+            <td data-label=""><button class="btn btn--ghost btn--small" data-block="2">Блок</button></td>
+          </tr>
+          <tr>
+            <td data-label="ФИО">Сидоров Кирилл Леонидович</td>
+            <td data-label="Логин">sidorov_kl</td>
+            <td data-label="Роль"><span class="badge badge--neutral">Заблокирован</span></td>
+            <td data-label="Статус"><span class="badge badge--error">Неактивен</span></td>
+            <td data-label="Дата">03.03.2026</td>
+            <td data-label=""><button class="btn btn--ghost btn--small" data-block="3">Разблок</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="actions">
+      <button class="btn btn--primary" id="openEmpFormBtn">Зарегистрировать инженера</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 АэрОН · Версия 1.0</p>
+  </footer>
+
+  <div class="modal" id="empModal">
+    <div class="modal__overlay" id="closeEmpOverlay"></div>
+    <div class="modal__window">
+      <h2 class="modal__title">Новый инженер</h2>
+      <form class="form" id="empForm">
+        <label class="form__label">ФИО
+          <input type="text" class="form__input" name="fio" placeholder="Иванов Иван Иванович" required>
+        </label>
+        <label class="form__label">Логин
+          <input type="text" class="form__input" name="login" placeholder="ivanov_ii" required>
+        </label>
+        <label class="form__label">Временный пароль
+          <input type="text" class="form__input" name="password" placeholder="Например, aeroh2026" required>
+        </label>
+        <label class="form__label">Подразделение
+          <select class="form__input" name="department" required>
+            <option value="">Выберите…</option>
+            <option>Цех №1</option>
+            <option>Цех №2</option>
+            <option>Техническая база</option>
+          </select>
+        </label>
+        <div class="form__actions">
+          <button type="submit" class="btn btn--primary">Создать</button>
+          <button type="button" class="btn btn--ghost" id="closeEmpBtn">Отмена</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

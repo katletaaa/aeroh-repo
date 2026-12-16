@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АэрОН — Вход</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600&family=Golos+Text:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+
+  <header class="header">
+    <a href="login.html" class="logo">
+      <img src="images/logo.png" alt="АэрОН" class="logo__img">
+      <span class="logo__text">АэрОН</span>
+    </a>
+    <span class="header__subtitle">Система проверки несоответствий в авиации</span>
+  </header>
+
+  <div class="login-layout">
+    <div class="login-photo login-photo--left"></div>
+
+    <main class="login-box">
+      <h1 class="login-box__title">Вход в АэрОН</h1>
+      <p class="login-box__subtitle">Доступ только для сотрудников</p>
+      <form class="form" id="loginForm">
+        <label class="form__label">Логин
+          <input type="text" class="form__input" name="login" placeholder="Введите логин" required>
+        </label>
+        <label class="form__label">Пароль
+          <input type="password" class="form__input" name="password" placeholder="Введите пароль" required>
+        </label>
+        <button type="submit" class="btn btn--primary btn--full">Войти</button>
+      </form>
+      <p class="login-box__hint">Демо-доступ: логин <strong>admin</strong>, пароль <strong>aeroh2026</strong></p>
+    </main>
+
+    <div class="login-photo login-photo--right"></div>
+  </div>
+
+  <footer class="footer">
+    <p>© 2026 АэрОН · Версия 1.0</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

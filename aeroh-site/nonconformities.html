@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АэрОН — Несоответствия</title>
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="images/logo.png" alt="АэрОН" class="logo__img">
+      <span class="logo__text">АэрОН</span>
+    </a>
+    <button class="burger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav">
+      <a href="index.html" class="nav__link">Дашборд</a>
+      <a href="requirements.html" class="nav__link">Требования</a>
+      <a href="nonconformities.html" class="nav__link nav__link--active">Несоответствия</a>
+      <a href="compliance.html" class="nav__link">Расчёт</a>
+      <a href="reports.html" class="nav__link">Отчёты</a>
+      <a href="employees.html" class="nav__link">Сотрудники</a>
+    </nav>
+    <div class="header__icons">
+      <button class="icon-btn" aria-label="Уведомления">
+        <img src="images/bell.png" alt="Уведомления" class="icon-btn__img">
+      </button>
+      <a href="login.html" class="btn btn--ghost btn--small">Выйти</a>
+    </div>
+  </header>
+
+  <main class="main">
+    <h1 class="page-title">Реестр несоответствий</h1>
+    <p class="page-subtitle">Все выявленные несоответствия</p>
+
+    <form class="filter-form" id="ncFilterForm">
+      <select class="form__input filter-form__item" name="status">
+        <option value="">Все статусы</option>
+        <option>Новая</option>
+        <option>В работе</option>
+        <option>Просрочено</option>
+      </select>
+      <select class="form__input filter-form__item" name="criticality">
+        <option value="">Все критичности</option>
+        <option>Высокая</option>
+        <option>Средняя</option>
+        <option>Низкая</option>
+      </select>
+      <button type="submit" class="btn btn--primary">Применить</button>
+      <button type="reset" class="btn btn--ghost">Сбросить</button>
+    </form>
+
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Описание</th>
+            <th>Категория</th>
+            <th>Критичность</th>
+            <th>Статус</th>
+            <th>Исполнитель</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="ID">№12</td>
+            <td data-label="Описание">Проверка герметичности</td>
+            <td data-label="Категория">Техническое</td>
+            <td data-label="Критичность" class="text-danger">Высокая</td>
+            <td data-label="Статус"><span class="badge badge--info">Новая</span></td>
+            <td data-label="Исполнитель">Иванов А.С.</td>
+            <td data-label=""><button class="btn btn--ghost btn--small" data-status="№12">Статус</button></td>
+          </tr>
+          <tr>
+            <td data-label="ID">№11</td>
+            <td data-label="Описание">Калибровка датчиков</td>
+            <td data-label="Категория">Процедурное</td>
+            <td data-label="Критичность">Средняя</td>
+            <td data-label="Статус"><span class="badge badge--neutral">В работе</span></td>
+            <td data-label="Исполнитель">Петрова М.В.</td>
+            <td data-label=""><button class="btn btn--ghost btn--small" data-status="№11">Статус</button></td>
+          </tr>
+          <tr>
+            <td data-label="ID">№10</td>
+            <td data-label="Описание">Просрочен инструмент</td>
+            <td data-label="Категория">Техническое</td>
+            <td data-label="Критичность" class="text-danger">Высокая</td>
+            <td data-label="Статус"><span class="badge badge--error">Просрочено</span></td>
+            <td data-label="Исполнитель">Сидоров К.Л.</td>
+            <td data-label=""><button class="btn btn--ghost btn--small" data-status="№10">Статус</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="actions">
+      <a href="index.html" class="btn btn--primary">Добавить несоответствие</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 АэрОН · Версия 1.0</p>
+  </footer>
+
+  <div class="modal" id="statusModal">
+    <div class="modal__overlay" id="closeStatusOverlay"></div>
+    <div class="modal__window">
+      <h2 class="modal__title">Смена статуса</h2>
+      <form class="form" id="statusForm">
+        <p class="modal__subtitle" id="statusTarget">Несоответствие №12</p>
+        <label class="form__label">Новый статус
+          <select class="form__input" name="status" required>
+            <option value="">Выберите…</option>
+            <option>Новая</option>
+            <option>В работе</option>
+            <option>Устранена</option>
+            <option>Закрыта</option>
+          </select>
+        </label>
+        <div class="form__actions">
+          <button type="submit" class="btn btn--primary">Подтвердить</button>
+          <button type="button" class="btn btn--ghost" id="closeStatusBtn">Отмена</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
